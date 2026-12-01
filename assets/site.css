@@ -380,3 +380,32 @@
 @media(max-width:700px){.prose .training-table :is(th,td){padding:.4rem;overflow-wrap:anywhere}}
 
 .prose p.question-stimulus{padding:.8rem 1rem;border:1px solid var(--line);background:var(--surface)}
+
+.home-feature {
+  margin: 0 0 26px;
+}
+.home-feature > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 16px clamp(16px, 3vw, 34px);
+  border: 1px solid #c9d5c4;
+  border-radius: 4px;
+  background: #e9eee5;
+  color: var(--green);
+}
+.home-feature > a:hover {
+  border-color: #849b83;
+  background: #e2eadf;
+}
+.home-feature h2 {
+  font-size: clamp(22px, 3vw, 29px);
+}
+.home-feature p {
+  color: #50634e;
+  font-size: 13px;
+}
+.home-feature > a > span {
+  font-size: 23px;
+}
