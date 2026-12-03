@@ -217,6 +217,38 @@
 .course-syllabus th:nth-child(1){width:7%}.course-syllabus th:nth-child(2){width:30%}.course-syllabus th:nth-child(3){width:10%}.course-syllabus th:nth-child(4){width:53%}
 .course-page .course-syllabus p{font-size:14px;margin:0;line-height:2}
 .course-syllabus td:last-child a{white-space:nowrap;display:inline-block}
+.course-page .course-topic:has(> .beijing-syllabus){margin-top:1.7rem}
+.course-page .course-topic:has(> .beijing-syllabus)>h2{margin-bottom:.35rem}
+.course-page .course-topic:has(> .beijing-syllabus)>p{margin:.4rem 0 .8rem}
+.course-page .prose .beijing-syllabus{table-layout:fixed;font-size:14px;line-height:1.6}
+.beijing-syllabus thead th:nth-child(1){width:29%}
+.beijing-syllabus thead th:nth-child(2){width:24%}
+.beijing-syllabus thead th:nth-child(3){width:15%}
+.beijing-syllabus thead th:nth-child(4){width:32%}
+.prose .beijing-syllabus th,.prose .beijing-syllabus td{padding:10px 12px;min-width:0}
+.prose .beijing-syllabus tbody th{background:transparent;border-top:0}
+.prose .beijing-syllabus tbody tr:last-child th{border-bottom-color:#768675}
+.prose .beijing-syllabus p{margin:0;font:inherit;line-height:inherit}
+.beijing-syllabus td:nth-child(3) a,.beijing-question-links a{white-space:nowrap}
+.beijing-question-links{display:flex;flex-wrap:wrap;gap:.15rem .8rem}
+.beijing-topic-links{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;margin:.85rem 0 .4rem}
+.beijing-topic-links a{white-space:nowrap}
+.beijing-study{margin:.55rem 0 0}
+.beijing-study>summary{width:fit-content;cursor:pointer;color:var(--green);font:500 13px/1.8 var(--sans)}
+.beijing-study[open]{padding-bottom:.4rem}
+.beijing-study-body{padding:.15rem 0 .35rem 1rem;border-left:2px solid var(--line)}
+.course-page .beijing-study-body h3{margin:.9rem 0 .35rem;font-size:16px}
+.course-page .beijing-study-body p{margin:.35rem 0 .65rem}
+@media screen and (max-width:700px){
+ .course-page .prose .beijing-syllabus{display:block;border-top:1px solid #768675}
+ .beijing-syllabus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .beijing-syllabus tbody{display:block}
+ .beijing-syllabus tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.27rem .9rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+ .prose .beijing-syllabus tbody :is(th,td){display:block;padding:0;border:0}
+ .beijing-syllabus tbody th,.beijing-syllabus td:last-child{grid-column:1/-1}
+ .beijing-syllabus tbody td:nth-child(2){color:var(--muted);font-size:13px}
+}
+@media print{.beijing-syllabus tr{break-inside:avoid}.beijing-study-body{padding-left:.5rem}}
 .course-page .article{max-width:none}
 .course-page .detail-grid{grid-template-columns:210px minmax(0,1fr)}
 @media(max-width:1050px){.course-grid{grid-template-columns:1fr}.course-card>p{min-height:0}.course-card h2{font-size:27px}.course-page .detail-grid{grid-template-columns:minmax(0,1fr);gap:24px}.course-page .toc{position:static;width:100%;padding-top:0}.course-page .toc nav{flex-direction:row;gap:7px;max-height:100px;white-space:nowrap;border:0;margin:12px 0}.course-page .toc nav a{border:1px solid var(--line);border-radius:3px;padding:5px 9px;margin:0}.course-page .toc .print-button{display:none}}
