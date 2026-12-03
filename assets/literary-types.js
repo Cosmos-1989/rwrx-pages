@@ -3,8 +3,10 @@
   'use strict';
 
   function initialize() {
-    const root = document.getElementById('literary-types-map');
-    const source = document.getElementById('literary-types-data');
+    const literary = document.getElementById('literary-types-map');
+    const root = literary || document.getElementById('language-types-map');
+    const component = literary ? 'literary' : 'language';
+    const source = document.getElementById(`${component}-types-data`);
     if (!root || !source || root.dataset.typeMapReady === 'true') return;
 
     const ui = {};
@@ -32,7 +34,7 @@
       data.branches.forEach(node => addNode(node, null, node.id, []));
     } catch { return; }
 
-    const storageKey = 'rwrx.literary-types-map.v1';
+    const storageKey = `rwrx.${component}-types-map.v1`;
     let saved = null;
     try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch { /* Optional state. */ }
     const validId = id => typeof id === 'string' && index.has(id);
@@ -121,7 +123,8 @@
           links.append(safeLink(example.answerUrl, '题解'));
         }
         card.append(links);
-        if (example.prompt) card.append(element('blockquote', 'type-prompt', example.prompt));
+        if (example.source) card.append(element('p', 'type-example-source', example.source));
+        if (example.prompt) card.append(element(literary ? 'blockquote' : 'p', 'type-prompt', example.prompt));
         if (example.note) card.append(element('p', 'type-example-note', example.note));
         ui.examples.append(card);
       });
