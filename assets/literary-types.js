@@ -3,7 +3,7 @@
   'use strict';
 
   function initialize() {
-    const component = ['literary', 'language', 'information', 'classical', 'poetry']
+    const component = ['literary', 'language', 'information', 'classical', 'poetry', 'writing']
       .find(name => document.getElementById(`${name}-types-map`));
     if (!component) return;
     const root = document.getElementById(`${component}-types-map`);
@@ -176,7 +176,7 @@
         items.forEach(text => result.append(element('li', '', text)));
         container.append(result);
       };
-      heading('解题方法');
+      heading(component === 'writing' ? '审题与立意' : '解题方法');
       container.append(element('p', 'type-method-focus', method.focus));
       const steps = element('ol', 'type-method-steps');
       method.steps.forEach(step => {
@@ -185,13 +185,13 @@
         steps.append(item);
       });
       container.append(steps);
-      heading('答案组织');
+      heading(component === 'writing' ? '谋篇与写作' : '答案组织');
       list(method.answer);
       heading('易误辨析');
       const checks = element('ul');
       method.pitfalls.forEach(text => checks.append(element('li', '', text)));
       container.append(checks);
-      heading('例题推演');
+      heading(component === 'writing' ? '构思示例' : '例题推演');
       const example = method.workedExample;
       const links = element('p', 'type-worked-links');
       links.append(safeLink(example.url, `《${example.title}》 · ${example.questionLabel}`),
