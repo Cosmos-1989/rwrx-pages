@@ -3,9 +3,10 @@
   'use strict';
 
   function initialize() {
-    const literary = document.getElementById('literary-types-map');
-    const root = literary || document.getElementById('language-types-map');
-    const component = literary ? 'literary' : 'language';
+    const component = ['literary', 'language', 'information']
+      .find(name => document.getElementById(`${name}-types-map`));
+    if (!component) return;
+    const root = document.getElementById(`${component}-types-map`);
     const source = document.getElementById(`${component}-types-data`);
     if (!root || !source || root.dataset.typeMapReady === 'true') return;
 
@@ -124,7 +125,7 @@
         }
         card.append(links);
         if (example.source) card.append(element('p', 'type-example-source', example.source));
-        if (example.prompt) card.append(element(literary ? 'blockquote' : 'p', 'type-prompt', example.prompt));
+        if (example.prompt) card.append(element(component === 'literary' ? 'blockquote' : 'p', 'type-prompt', example.prompt));
         if (example.note) card.append(element('p', 'type-example-note', example.note));
         ui.examples.append(card);
       });
