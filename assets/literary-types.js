@@ -3,7 +3,7 @@
   'use strict';
 
   function initialize() {
-    const component = ['literary', 'language', 'information']
+    const component = ['literary', 'language', 'information', 'classical']
       .find(name => document.getElementById(`${name}-types-map`));
     if (!component) return;
     const root = document.getElementById(`${component}-types-map`);
