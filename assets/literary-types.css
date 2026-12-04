@@ -1,5 +1,5 @@
 /* All interactive rules are local to the literary-question map. */
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) {
   --type-forest: var(--forest, var(--green, #244e3d));
   --type-active: #e7ecdf;
   color: var(--ink, #253e35);
@@ -8,10 +8,10 @@
   max-width: 100%;
   container: literary-types / inline-size;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) [hidden] { display: none !important; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) *, .type-full-outline * { box-sizing: border-box; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-interactive { min-width: 0; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-diagram {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) [hidden] { display: none !important; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) *, .type-full-outline * { box-sizing: border-box; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-interactive { min-width: 0; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-diagram {
   position: relative;
   display: grid;
   grid-template-columns: 112px 166px minmax(0, 1fr);
@@ -21,7 +21,7 @@
   isolation: isolate;
   min-width: 0;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-connectors {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-connectors {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -30,26 +30,26 @@
   pointer-events: none;
   z-index: -1;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-connectors path {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-connectors path {
   fill: none;
   stroke: var(--line, #dedfd4);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branches,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-children { position: relative; min-width: 0; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root h3 { margin: 0; font: 600 19px/1.8 var(--serif, serif); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branches,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-children {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branches,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-children { position: relative; min-width: 0; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root h3 { margin: 0; font: 600 19px/1.8 var(--serif, serif); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branches,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-children {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 9px;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-children { padding-block: 4px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branch,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-node {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-children { padding-block: 4px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branch,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-node {
   min-height: 44px;
   max-width: 100%;
   min-width: 0;
@@ -68,28 +68,28 @@
   cursor: pointer;
   scroll-margin-block: 130px 24px;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) button.type-node { width: 100%; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branch { width: 100%; font-weight: 600; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-node:hover,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branch:hover { border-color: var(--type-forest); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) [data-selected="true"] {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) button.type-node { width: 100%; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branch { width: 100%; font-weight: 600; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-node:hover,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branch:hover { border-color: var(--type-forest); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) [data-selected="true"] {
   color: var(--type-forest);
   background: var(--type-active);
   border-color: #8d9f82;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) button:focus-visible,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) summary:focus-visible,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) a:focus-visible {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) button:focus-visible,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) summary:focus-visible,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) a:focus-visible {
   outline: 2px solid var(--accent, #a54f39);
   outline-offset: 3px;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-child,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-descendant,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-disclosure { width: 100%; max-width: 100%; min-width: 0; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-disclosure { margin: 0; padding: 0; border: 0; background: transparent; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-disclosure > summary { display: list-item; list-style-position: inside; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-disclosure > summary::marker { color: var(--muted, #7a8175); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-grandchildren {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-child,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-descendant,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-disclosure { width: 100%; max-width: 100%; min-width: 0; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-disclosure { margin: 0; padding: 0; border: 0; background: transparent; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-disclosure > summary { display: list-item; list-style-position: inside; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-disclosure > summary::marker { color: var(--muted, #7a8175); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-grandchildren {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -99,13 +99,13 @@
   border-left: 1px solid var(--line, #dedfd4);
   min-width: 0;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-current {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-current {
   margin: 21px 0 11px;
   color: var(--muted, #7a8175);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail {
   margin: 0;
   padding: 21px 24px;
   background: var(--surface, #fbfaf6);
@@ -114,18 +114,18 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail > * + * { margin-top: 13px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail-title { margin: 0; font: 600 23px/1.65 var(--serif, serif); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-definition { font-size: 15px; line-height: 1.95; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-tags,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-relations,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-key { color: var(--muted, #7a8175); font-size: 12px; line-height: 1.9; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-key { margin: 17px 0; overflow-wrap: anywhere; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-examples { display: flex; flex-direction: column; gap: 18px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-example { padding-top: 17px; border-top: 1px solid var(--line, #dedfd4); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-example-links { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-example-links a,
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-relations a {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail > * + * { margin-top: 13px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail-title { margin: 0; font: 600 23px/1.65 var(--serif, serif); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-definition { font-size: 15px; line-height: 1.95; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-tags,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-relations,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-key { color: var(--muted, #7a8175); font-size: 12px; line-height: 1.9; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-key { margin: 17px 0; overflow-wrap: anywhere; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-examples { display: flex; flex-direction: column; gap: 18px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example { padding-top: 17px; border-top: 1px solid var(--line, #dedfd4); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example-links { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 18px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example-links a,
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-relations a {
   display: inline-block;
   min-height: 44px;
   padding-block: 8px;
@@ -136,7 +136,7 @@
   white-space: normal;
   overflow-wrap: anywhere;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-example .type-prompt {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example .type-prompt {
   margin: 4px 0 9px;
   padding: 4px 0 4px 13px;
   border-left: 2px solid var(--line, #dedfd4);
@@ -146,26 +146,26 @@
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-example p { margin: 5px 0 0; font: 13px/1.9 var(--sans, sans-serif); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method > :is(h4, h5, h6),
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-examples-heading {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example p { margin: 5px 0 0; font: 13px/1.9 var(--sans, sans-serif); }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method > :is(h4, h5, h6),
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-examples-heading {
   margin: 24px 0 10px;
   font: 600 17px/1.7 var(--serif, serif);
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method :is(p, li) {
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method :is(p, li) {
   font: 14px/1.95 var(--sans, sans-serif);
 }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method :is(ol, ul) { padding-left: 1.6em; margin: 12px 0; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method li { margin: 10px 0; padding-left: 3px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method li > p { margin: 5px 0 0; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method-steps strong { color: var(--ink); font-weight: 600; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-method a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-worked-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-worked-links a { min-height: 44px; padding-block: 8px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-worked-evidence { margin-block: 14px; }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-worked-evidence summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method :is(ol, ul) { padding-left: 1.6em; margin: 12px 0; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method li { margin: 10px 0; padding-left: 3px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method li > p { margin: 5px 0 0; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method-steps strong { color: var(--ink); font-weight: 600; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-method a { color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-worked-links { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-worked-links a { min-height: 44px; padding-block: 8px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-worked-evidence { margin-block: 14px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-worked-evidence summary { min-height: 44px; padding-block: 8px; cursor: pointer; }
 .type-full-outline .type-method { padding-left: 13px; border-left: 2px solid var(--line); }
-:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-full-outline .type-method > :is(h4, h5, h6) { font-size: 15px; }
+:is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-full-outline .type-method > :is(h4, h5, h6) { font-size: 15px; }
 .type-full-outline {
   min-width: 0;
   max-width: 100%;
@@ -188,29 +188,29 @@
 .type-full-outline .type-outline-node > h5 { font-size: 17px; }
 
 @container literary-types (max-width: 590px) {
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-diagram { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-inline: 13px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root { grid-column: 1 / -1; text-align: center; margin-bottom: 28px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root br { display: none; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-grandchildren { margin-left: 0; padding-left: 8px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-node, :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branch { padding-inline: 8px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail { padding: 17px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-diagram { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-inline: 13px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root { grid-column: 1 / -1; text-align: center; margin-bottom: 28px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root br { display: none; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-grandchildren { margin-left: 0; padding-left: 8px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-node, :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branch { padding-inline: 8px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail { padding: 17px; }
 }
 /* Viewport fallback for readers without container queries. */
 @media (max-width: 590px) {
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-diagram { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-inline: 13px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root { grid-column: 1 / -1; text-align: center; margin-bottom: 28px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-root br { display: none; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-grandchildren { margin-left: 0; padding-left: 8px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-node, :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-branch { padding-inline: 8px; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail { padding: 17px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-diagram { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; padding-inline: 13px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root { grid-column: 1 / -1; text-align: center; margin-bottom: 28px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-root br { display: none; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-grandchildren { margin-left: 0; padding-left: 8px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-node, :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-branch { padding-inline: 8px; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail { padding: 17px; }
 }
 @media print {
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-interactive,
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-diagram,
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-current,
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-detail,
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-key { display: none !important; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) { container-type: normal; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-interactive,
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-diagram,
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-current,
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-detail,
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-key { display: none !important; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) { container-type: normal; }
   details.type-full-outline { display: block !important; margin: 10pt 0; color: #111; }
   details.type-full-outline::details-content,
   details.type-full-outline details::details-content {
@@ -227,11 +227,11 @@
   .type-full-outline .type-outline-node > h3 { font-size: 14pt; }
   .type-full-outline .type-outline-node > h4 { font-size: 12pt; }
   .type-full-outline .type-outline-node > h5 { font-size: 11pt; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-full-outline .type-method { padding-left: 8pt; border-color: #999; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-full-outline .type-method > :is(h4, h5, h6) { font-size: 10.5pt; }
-  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map) .type-full-outline .type-method :is(p, li) { font-size: 10pt; line-height: 1.8; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-full-outline .type-method { padding-left: 8pt; border-color: #999; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-full-outline .type-method > :is(h4, h5, h6) { font-size: 10.5pt; }
+  :is(#literary-types-map, #language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-full-outline .type-method :is(p, li) { font-size: 10pt; line-height: 1.8; }
   .type-full-outline :is(p, li) { orphans: 2; widows: 2; }
   .type-full-outline a { color: #111; }
 }
 
-:is(#language-types-map, #information-types-map, #classical-types-map) .type-example-source { color: var(--muted); font-size: .9em; }
+:is(#language-types-map, #information-types-map, #classical-types-map, #poetry-types-map) .type-example-source { color: var(--muted); font-size: .9em; }
