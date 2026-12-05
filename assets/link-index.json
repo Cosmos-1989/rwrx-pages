@@ -28241,26 +28241,26 @@
   },
   {
     "source": "c-training-advanced-week-3",
-    "target": "k-narrator",
-    "anchor": "c-128",
+    "target": "k-enumeration-comma",
+    "anchor": "c-119",
     "fragment": "",
-    "section": "W3D3 · 文学类文本精读 · 《与陌生人交流》",
-    "context": "追踪叙述者认识的变化，区分人物观察、愿望与作者的主题表达。"
+    "section": "第2日 · 信息类文本题组 · 《历法，从地球走向月亮和火星》",
+    "context": "对照周期和语法 第二空问时间结构的构成，第8段将朔望月和地月系绕日公转分别定为中、长周期。题面已给短周期的观察对象，第二空填前两项，连同顿号共12个字位。"
   },
   {
     "source": "c-training-advanced-week-3",
-    "target": "k-narrative-levels",
-    "anchor": "c-152",
+    "target": "k-narrator",
+    "anchor": "c-133",
     "fragment": "",
-    "section": "W3D3 · 文学类文本精读 · 《与陌生人交流》",
-    "context": "叙述层次成年后的审视并不自动等于全文的最终认识。标出“怀疑”“似乎”“仿佛”的主语。"
+    "section": "第3日 · 文学类文本精读 · 《与陌生人交流》",
+    "context": "梳理“我”对女子与自身的认识变化，区分可见的细节、叙述者的揣想与作品的题旨。"
   },
   {
     "source": "c-training-advanced-week-3",
     "target": "k-conditional-inference",
     "anchor": "w3d5-q2",
     "fragment": "",
-    "section": "W3D5 · 综合练习 · 《概念建构与自我反思》",
+    "section": "第5日 · 综合练习 · 《概念建构与自我反思》",
     "context": "2．检验充分条件 分别评价两句话：“只要继承传统历法，就能建立适用的月球历法。”“只要真诚赞美，陌生人一定会改变。”每句说明缺少的条件，合计100—140字。"
   },
   {
@@ -28465,27 +28465,35 @@
   },
   {
     "source": "c-training-intermediate-week-3",
-    "target": "k-analytical-reading",
-    "anchor": "c-029",
-    "fragment": "",
-    "section": "W3D1 · 信息类文本精读 · 《春秋假》",
-    "context": "分析性阅读先提出困境，再说明学习发生的空间，最后归结教育目标。"
-  },
-  {
-    "source": "c-training-intermediate-week-3",
     "target": "k-conditional-inference",
-    "anchor": "c-104",
+    "anchor": "c-113",
     "fragment": "",
-    "section": "W3D2 · 信息类文本题组 · 《春秋假》",
-    "context": "参考答案：A。B扩大比较范围，C把一种措施说成充分条件，D改变了材料强调的学习方式。"
+    "section": "第2日 · 信息类文本题组 · 《春秋假》",
+    "context": "（3）C项。“只要……就……”把学校教育服务转型说成全面提升成效的充分条件。材料二概括的是学习方向和发展目标，选项作出了范围更强的保证。"
   },
   {
     "source": "c-training-intermediate-week-3",
-    "target": "k-narrator",
-    "anchor": "c-180",
-    "fragment": "",
-    "section": "W3D3 · 文学类文本精读 · 《孤独温暖的旅程》",
-    "context": "（2）同一段落可能含不同来源，例如第6段早起是听说，会上意见是“我”的亲历，不能简单地把整段全部归为一种。区分来源有助于限定叙述者知道什么。"
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-239",
+    "fragment": "w1d3-m1-p7",
+    "section": "第4日 · 文学类文本题组 · 《孤独温暖的旅程》",
+    "context": "（2）《孤独之旅》的相关情节见第7段分头寻鸭、第9段找到鸭群后迷路、第14段独处时的成长自觉。本篇的相关描写见第3段至第5段的绘画劳动和第7段至第9段的煮汤与赠予。两个文本都把孤独的意义写在具体的行动中。"
+  },
+  {
+    "source": "c-training-intermediate-week-3",
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-239",
+    "fragment": "w1d3-m1-p9",
+    "section": "第4日 · 文学类文本题组 · 《孤独温暖的旅程》",
+    "context": "（2）《孤独之旅》的相关情节见第7段分头寻鸭、第9段找到鸭群后迷路、第14段独处时的成长自觉。本篇的相关描写见第3段至第5段的绘画劳动和第7段至第9段的煮汤与赠予。两个文本都把孤独的意义写在具体的行动中。"
+  },
+  {
+    "source": "c-training-intermediate-week-3",
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-239",
+    "fragment": "w1d3-m1-p14",
+    "section": "第4日 · 文学类文本题组 · 《孤独温暖的旅程》",
+    "context": "（2）《孤独之旅》的相关情节见第7段分头寻鸭、第9段找到鸭群后迷路、第14段独处时的成长自觉。本篇的相关描写见第3段至第5段的绘画劳动和第7段至第9段的煮汤与赠予。两个文本都把孤独的意义写在具体的行动中。"
   },
   {
     "source": "c-training-intermediate-week-4",
