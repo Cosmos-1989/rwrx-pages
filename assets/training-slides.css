@@ -101,6 +101,8 @@
   overflow-wrap: break-word;
 }
 .training-slide-cover {
+  justify-content: center;
+  text-align: center;
   background: #244639;
   color: #f7f5eb;
   border-block-start-color: #cc9279;
@@ -116,14 +118,16 @@
   padding-inline-start: .75em;
   border-inline-start: 1px solid currentColor;
 }
-.training-slide-cover .training-slide-group { color: #f1c5af; }
 .training-slide h3 {
   margin: 0;
   color: var(--ink);
   font: 650 clamp(1.6rem, 4.55cqi, 3.25rem)/1.22 var(--serif);
   text-wrap: balance;
 }
-.training-slide-cover h3 { color: inherit; }
+.training-slide-cover h3 {
+  color: inherit;
+  font-size: clamp(2rem, 6cqi, 4.15rem);
+}
 .training-slide-lead {
   margin: .55em 0 0;
   font-size: clamp(1rem, 2.35cqi, 1.45rem);
@@ -152,7 +156,6 @@
   color: #244639;
   font-weight: 700;
 }
-.training-slide-cover .training-slide-points dt { color: #f1c5af; }
 .training-slide-points dd { margin: 0; }
 .training-slide-quote {
   align-self: start;
@@ -202,7 +205,6 @@
   text-decoration: underline;
   text-underline-offset: .19em;
 }
-.training-slide-cover a { color: #e7f1d9; }
 .training-slides-controls {
   display: flex;
   flex-wrap: wrap;
@@ -256,6 +258,7 @@
 }
 @container (max-width: 36rem) {
   .training-slide { min-block-size: 0; }
+  .training-slide-cover { min-block-size: 14rem; }
   .training-slide-body.has-quote { grid-template-columns: minmax(0, 1fr); }
   .training-slide-quote { grid-row: 1; }
   .training-slides-controls select { order: 1; flex-basis: 100%; }
