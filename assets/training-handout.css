@@ -1,0 +1,105 @@
+/* Sentence groups in the first-week reading handouts. */
+.training-handout .prose .training-reading {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26%);
+  gap: 1.15rem;
+  margin-block: .85rem 1rem;
+}
+.training-handout .training-reading .training-source {
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+.training-handout .prose .training-task,
+.training-handout .prose .training-question {
+  font-weight: 400;
+}
+.training-handout .training-task > strong,
+.training-handout .training-question > strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+.training-handout .prose .training-question {
+  margin-block: 1.6rem .65rem;
+}
+.training-handout .training-question > strong:first-child {
+  display: block;
+  margin-block-end: .22rem;
+  font-family: var(--sans);
+}
+.training-handout .training-answer > summary,
+.training-handout .training-reference > summary {
+  font-family: var(--sans);
+  font-size: .88em;
+  color: var(--green);
+}
+.training-sentence-map {
+  margin-block: .9rem 2rem;
+  padding: .85rem 1.1rem 1rem;
+  border: 1px solid var(--line);
+  border-block-start: 2px solid #95a18b;
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: .88em;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.training-sentence-map > h4 {
+  margin: 0 0 .75rem;
+  color: var(--ink);
+  font-size: 1.05em;
+}
+.prose .training-sentence-map ol,
+.prose .training-sentence-map ul {
+  margin: 0;
+  padding-inline-start: 1.15em;
+  list-style: none;
+}
+.prose .training-sentence-map li {
+  position: relative;
+  border-inline-start: 1px solid #a6b09f;
+  padding: .1rem 0 .55rem .85em;
+  margin: 0;
+}
+.prose .training-sentence-map li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .85em;
+  inline-size: .6em;
+  border-block-start: 1px solid #a6b09f;
+}
+.prose .training-sentence-map li:last-child {
+  border-inline-start-color: transparent;
+}
+.prose .training-sentence-map li:last-child::before {
+  inset-inline-start: -1px;
+  inset-block-start: 0;
+  block-size: .85em;
+  border-block-start: 0;
+  border-inline-start: 1px solid #a6b09f;
+  border-block-end: 1px solid #a6b09f;
+}
+.training-sentence-map li > strong {
+  color: var(--ink);
+}
+.prose .training-sentence-map p {
+  margin: .12rem 0;
+}
+.training-sentence-map a {
+  text-underline-offset: .16em;
+}
+.prose .training-sentence-map ul {
+  margin-block-start: .24rem;
+  padding-inline-start: .2em;
+}
+@media (max-width: 700px) {
+  .training-sentence-map { padding-inline: .72rem; }
+  .prose .training-sentence-map > ol { padding-inline-start: .35em; }
+}
+@media print {
+  .training-sentence-map { font-size: 9.5pt; padding: 6pt 8pt; background: white; }
+  .training-sentence-map h4,
+  .training-sentence-map li > strong,
+  .training-handout .training-question { break-after: avoid; }
+  .training-sentence-map li > p { break-inside: avoid; }
+}

@@ -28160,46 +28160,6 @@
     "context": "解释语境义 → 指出具体表达 → 分析人物、情感或意境"
   },
   {
-    "source": "c-training-advanced-week-1",
-    "target": "c-training-advanced",
-    "anchor": "c-001",
-    "fragment": "",
-    "section": "",
-    "context": "返回训练营目录"
-  },
-  {
-    "source": "c-training-advanced-week-1",
-    "target": "c-training-advanced-week-2",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-advanced-week-1",
-    "target": "c-training-advanced-week-3",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-advanced-week-1",
-    "target": "c-training-advanced-week-4",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-advanced-week-1",
-    "target": "k-enumeration-comma",
-    "anchor": "c-207",
-    "fragment": "",
-    "section": "W1D3 · 文学类文本精读 · 《秦腔》",
-    "context": "T1.1 逐段定位 为第1—10段各写一个场景或功能词，用顿号依序排列。"
-  },
-  {
     "source": "c-training-advanced-week-2",
     "target": "c-training-advanced",
     "anchor": "c-001",
@@ -28406,70 +28366,6 @@
     "fragment": "",
     "section": "规范二：符号与有效标准",
     "context": "引文加引号，概述不改变原意。先辨明文本直接呈现的内容，再说明可以作出的推断。人物的话、叙述者的评价、作者主张应分别辨认；有疑问时保留条件和限度。"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "c-training-intermediate",
-    "anchor": "c-001",
-    "fragment": "",
-    "section": "",
-    "context": "返回训练营目录"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "c-training-intermediate-week-2",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "c-training-intermediate-week-3",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "c-training-intermediate-week-4",
-    "anchor": "c-002",
-    "fragment": "",
-    "section": "",
-    "context": "第2周 第3周 第4周"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "k-analytical-reading",
-    "anchor": "c-028",
-    "fragment": "",
-    "section": "W1D1 · 信息类文本精读 · 《驱遣我们的想象》",
-    "context": "分析性阅读把诗句的四种景物与“直”“圆”两字分开观察，再看它们怎样形成整体。"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "k-poetic-artistic-world",
-    "anchor": "c-029",
-    "fragment": "",
-    "section": "W1D1 · 信息类文本精读 · 《驱遣我们的想象》",
-    "context": "阅读评点对单个字面的追问未必能抵达意境；此处论述的是阅读方式及其效果。"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "k-conditional-inference",
-    "anchor": "c-042",
-    "fragment": "",
-    "section": "W1D1 · 信息类文本精读 · 《驱遣我们的想象》",
-    "context": "B1 ○ 核心判断 第7段。圈出表示必要条件的词句，说明“必须做什么”与“为了什么”。"
-  },
-  {
-    "source": "c-training-intermediate-week-1",
-    "target": "k-natural-environment",
-    "anchor": "w1d4-q2",
-    "fragment": "",
-    "section": "W1D4 · 文学类文本题组 · 《孤独之旅》",
-    "context": "2．环境作用 小说的自然环境描写很出色，为人物成长提供了一个广阔的背景。请你结合文章，谈谈第2段环境描写的作用。"
   },
   {
     "source": "c-training-intermediate-week-2",
@@ -279374,5 +279270,141 @@
     "fragment": "s-definition",
     "section": "文言随文释义 · 语法",
     "context": "“，菱歌泛夜，”：采菱歌声在夜空中飘荡，夜限定声音所处情境；同前句形成声乐与日夜空间的并置。"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "c-training-advanced",
+    "anchor": "c-001",
+    "fragment": "",
+    "section": "",
+    "context": "返回训练营目录"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "c-training-advanced-week-2",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "c-training-advanced-week-3",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "c-training-advanced-week-4",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "k-enumeration-comma",
+    "anchor": "c-210",
+    "fragment": "",
+    "section": "第3日 · 文学类文本精读 · 《秦腔》",
+    "context": "T1.1 逐段概括 为第1—10段依次概括各段所写的场景或内容，用顿号分隔各项。"
+  },
+  {
+    "source": "c-training-advanced-week-1",
+    "target": "k-narrator",
+    "anchor": "c-239",
+    "fragment": "",
+    "section": "第3日 · 文学类文本精读 · 《秦腔》",
+    "context": "（1）“我曾经”指向叙述者亲身经历，“据说”说明故事由他人转述。两处用语交代了不同的材料来源。"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "c-training-intermediate",
+    "anchor": "c-001",
+    "fragment": "",
+    "section": "",
+    "context": "返回训练营目录"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "c-training-intermediate-week-2",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "c-training-intermediate-week-3",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "c-training-intermediate-week-4",
+    "anchor": "c-002",
+    "fragment": "",
+    "section": "",
+    "context": "第2周 第3周 第4周"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "k-poetic-artistic-world",
+    "anchor": "c-004",
+    "fragment": "",
+    "section": "第1日 · 信息类文本精读 · 《驱遣我们的想象》",
+    "context": "区分观点与例证，说明叶圣陶如何用王维诗句解释文字、想象与意境的关系。"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "t-q9-quqian",
+    "anchor": "c-020",
+    "fragment": "",
+    "section": "第1日 · 信息类文本精读 · 《驱遣我们的想象》",
+    "context": "叶圣陶 节选自《文艺作品的鉴赏》 教材研读"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "k-analytical-reading",
+    "anchor": "c-028",
+    "fragment": "",
+    "section": "第1日 · 信息类文本精读 · 《驱遣我们的想象》",
+    "context": "词句细读 把“直”“圆”放回大漠、长河、孤烟、落日组成的画面，体会这两个字怎样写出静寂。相关知识见分析性阅读。"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "k-conditional-inference",
+    "anchor": "c-042",
+    "fragment": "",
+    "section": "第1日 · 信息类文本精读 · 《驱遣我们的想象》",
+    "context": "B1 ○ 核心判断 找出第7段中表示必要条件的词句，说明作者提出了什么要求、这一要求服务于什么目的。"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "t-q9-gudu-zhilv",
+    "anchor": "c-136",
+    "fragment": "",
+    "section": "第3日 · 文学类文本精读 · 《孤独之旅》",
+    "context": "曹文轩 节选自《草房子》第八章 教材研读"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "k-natural-environment",
+    "anchor": "w1d4-q2",
+    "fragment": "",
+    "section": "第4日 · 文学类文本题组 · 《孤独之旅》",
+    "context": "2．环境描写的作用 结合全文，说明第2段的环境描写营造了怎样的气氛，对情节和人物塑造有何作用。可参照自然环境描写。"
+  },
+  {
+    "source": "c-training-intermediate-week-1",
+    "target": "k-rendering",
+    "anchor": "c-239",
+    "fragment": "",
+    "section": "第4日 · 文学类文本题组 · 《孤独之旅》",
+    "context": "（1）渲染气氛。反复写“黑”，再写急雷、狂风和芦苇折断的声响，形成阴沉而危险的气氛。"
   }
 ]
