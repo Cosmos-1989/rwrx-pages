@@ -1,0 +1,219 @@
+/* Week-one reading lessons */
+.training-slides {
+  margin: 1.8rem 0 2.5rem;
+  container-type: inline-size;
+}
+.training-slides-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  margin-bottom: .8rem;
+}
+.training-slides-heading h2,
+.training-handout-heading {
+  margin: 0;
+  color: var(--ink);
+  font: 600 1.3rem/1.5 var(--sans);
+}
+.training-slides-heading a {
+  color: var(--green);
+  font-size: .88rem;
+}
+.training-handout-heading {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .55rem;
+  margin-bottom: .8rem;
+}
+.training-slides-player {
+  border: 1px solid #c9cdc0;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.training-slides-player :focus-visible,
+.training-slides-player:focus-visible {
+  outline: 2px solid #ab6449;
+  outline-offset: 3px;
+}
+.training-slides-player [hidden] { display: none; }
+.training-slides-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .55rem .8rem;
+  color: #274238;
+  background: #eeefe7;
+  font-size: .86rem;
+}
+.training-slide {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.9rem, 2.7cqi, 1.8rem);
+  min-inline-size: 0;
+  min-block-size: clamp(23rem, 52cqi, 34rem);
+  padding: clamp(1.15rem, 4.2cqi, 3.4rem);
+  border-block-start: 3px solid #9da890;
+  background: #fbfaf5;
+  color: #303a32;
+  overflow-wrap: break-word;
+}
+.training-slide-cover {
+  background: #244639;
+  color: #f7f5eb;
+  border-block-start-color: #cc9279;
+}
+.training-slide-group {
+  margin: 0 0 .45em;
+  color: #81503c;
+  font-size: clamp(.83rem, 1.7cqi, 1.04rem);
+  font-weight: 650;
+}
+.training-slide-cover .training-slide-group { color: #f1c5af; }
+.training-slide h3 {
+  margin: 0;
+  color: var(--ink);
+  font: 650 clamp(1.6rem, 4.55cqi, 3.25rem)/1.22 var(--serif);
+  text-wrap: balance;
+}
+.training-slide-cover h3 { color: inherit; }
+.training-slide-lead {
+  margin: .55em 0 0;
+  font-size: clamp(1rem, 2.35cqi, 1.45rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.training-slide-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 3cqi, 2.15rem);
+  align-items: start;
+}
+.training-slide-body.has-quote { grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr); }
+.training-slide-points {
+  display: grid;
+  gap: .75em;
+  margin: 0;
+  font: 400 clamp(.97rem, 2.05cqi, 1.28rem)/1.58 var(--sans);
+}
+.training-slide-points > div {
+  padding-inline-start: .75em;
+  border-inline-start: 2px solid #c1cab6;
+}
+.training-slide-points dt {
+  margin: 0 0 .12em;
+  color: #244639;
+  font-weight: 700;
+}
+.training-slide-cover .training-slide-points dt { color: #f1c5af; }
+.training-slide-points dd { margin: 0; }
+.training-slide-quote {
+  align-self: start;
+  margin: 0;
+  padding: .95em 1em;
+  border-block-start: 1px solid #a3af95;
+  background: #edf0e5;
+  color: #2f483b;
+}
+.training-slide-quote blockquote {
+  margin: 0;
+  font: 600 clamp(1rem, 2.12cqi, 1.42rem)/1.65 var(--serif);
+}
+.training-slide-quote figcaption { margin-top: .6em; font-size: .88rem; }
+.training-slide-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font: 400 clamp(.85rem, 1.9cqi, 1.13rem)/1.55 var(--sans);
+  text-align: left;
+}
+.training-slide-comparison caption {
+  margin-bottom: .45rem;
+  color: #244639;
+  font-weight: 700;
+  text-align: left;
+}
+.training-slide-comparison th,
+.training-slide-comparison td {
+  border-block-end: 1px solid #cbd1c1;
+  padding: .4em .55em;
+  vertical-align: top;
+}
+.training-slide-comparison thead { background: #edf0e5; color: #284d3d; }
+.training-slide-comparison th:first-child { width: 24%; }
+.training-slide-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.1rem;
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .87rem;
+}
+.training-slide a {
+  color: #284d3d;
+  text-decoration: underline;
+  text-underline-offset: .19em;
+}
+.training-slide-cover a { color: #e7f1d9; }
+.training-slides-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  align-items: center;
+  padding: .62rem .75rem;
+  border-top: 1px solid var(--line);
+  background: #eeefe7;
+  color: #274238;
+}
+.training-slides-steps {
+  display: flex;
+  gap: .3rem;
+  align-items: center;
+}
+.training-slides-count { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
+.training-slides-controls button,
+.training-slides-controls select,
+.training-slides-bar button {
+  min-height: 2.45rem;
+  max-width: 100%;
+  border: 1px solid #aab5a6;
+  border-radius: 4px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+  font-size: .89rem;
+}
+.training-slides-controls button,
+.training-slides-bar button { min-width: 2.45rem; padding: .27rem .6rem; cursor: pointer; }
+.training-slides-bar button { flex: none; }
+.training-slides-controls button:disabled { opacity: .48; cursor: default; }
+.training-slides-controls select { flex: 1 1 12em; min-width: 0; padding: .25rem .55rem; }
+.training-slides-player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: #fbfaf5;
+}
+.training-slides-player:fullscreen .training-slides-stage { flex: 1; overflow-y: auto; }
+.training-slides-player:fullscreen .training-slide {
+  min-height: 100%;
+  padding: clamp(1.5rem, 4.4vw, 5rem) clamp(1.5rem, 8vw, 10rem);
+  gap: clamp(1rem, 3vh, 2.4rem);
+}
+.training-slides-player:fullscreen .training-slide h3 { font-size: clamp(2rem, 4.4vw, 4.75rem); }
+.training-slides-player:fullscreen .training-slide-lead { font-size: clamp(1.05rem, 2.1vw, 2.15rem); }
+.training-slides-player:fullscreen :is(.training-slide-points, blockquote, .training-slide-comparison) {
+  font-size: clamp(1rem, 1.8vw, 1.85rem);
+}
+@container (max-width: 36rem) {
+  .training-slide { min-block-size: 0; }
+  .training-slide-body.has-quote { grid-template-columns: minmax(0, 1fr); }
+  .training-slide-quote { grid-row: 1; }
+  .training-slides-controls select { order: 1; flex-basis: 100%; }
+}
+@media print {
+  .training-slides, .training-handout-heading { display: none !important; }
+}
