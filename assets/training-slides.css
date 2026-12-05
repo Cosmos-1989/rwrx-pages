@@ -21,6 +21,47 @@
   color: var(--green);
   font-size: .88rem;
 }
+.training-slides-outline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .55rem .8rem;
+  padding: .1rem 0 .8rem;
+  font: 400 .86rem/1.4 var(--sans);
+}
+.training-slides-outline > div {
+  flex: 1 0 auto;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding: .42rem .62rem;
+  border-inline-start: 2px solid #c1cab6;
+  background: #eeefe7;
+}
+.training-slides-outline h3 {
+  margin: 0 0 .16rem;
+  color: #274238;
+  font: 650 .88rem/1.4 var(--sans);
+}
+.training-slides-outline ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .62rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.training-slides-outline a {
+  display: inline-block;
+  padding-block: .2rem;
+  color: #315543;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.training-slides-outline a[aria-current="step"] {
+  color: #724330;
+  font-weight: 700;
+  text-decoration-thickness: .12em;
+}
 .training-handout-heading {
   border-bottom: 1px solid var(--line);
   padding-bottom: .55rem;
@@ -69,6 +110,11 @@
   color: #81503c;
   font-size: clamp(.83rem, 1.7cqi, 1.04rem);
   font-weight: 650;
+}
+.training-slide-group span {
+  margin-inline-start: .75em;
+  padding-inline-start: .75em;
+  border-inline-start: 1px solid currentColor;
 }
 .training-slide-cover .training-slide-group { color: #f1c5af; }
 .training-slide h3 {

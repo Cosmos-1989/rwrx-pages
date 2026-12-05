@@ -10,6 +10,9 @@
   const counter = player.querySelector('.training-slides-count');
   const chooser = player.querySelector('#week1-slide-chooser');
   const fullscreen = player.querySelector('[data-slide-fullscreen]');
+  const outline = player.parentElement.querySelector('.training-slides-outline');
+  const stageLinks = [...outline.querySelectorAll('a')];
+  const slideIndex = new Map(slides.map((slide, index) => [slide.id, index]));
   const storageKey = 'training-slide:' + location.pathname;
   let current = 0;
 
@@ -20,33 +23,52 @@
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     counter.value = `${current + 1} / ${slides.length}`;
-    chooser.value = String(current + 1);
-    try { localStorage.setItem(storageKey, String(current)); } catch {}
+    const id = slides[current].id;
+    chooser.value = id;
+    const first = chooser.selectedOptions[0].parentElement.firstElementChild.value;
+    stageLinks.forEach(link => {
+      if (link.hash === '#' + first) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+    try { localStorage.setItem(storageKey, id); } catch {}
   }
 
   function showFragment() {
-    const index = slides.findIndex(slide => '#' + slide.id === location.hash);
-    if (index < 0) return false;
-    show(index);
-    return true;
+    const index = slideIndex.get(location.hash.slice(1));
+    if (index !== undefined) show(index);
+    return index !== undefined;
   }
 
-  let saved = 0;
-  try { saved = Number.parseInt(localStorage.getItem(storageKey), 10) || 0; } catch {}
-  if (!showFragment()) show(saved);
+  function turnTo(index) {
+    show(index);
+    if (slideIndex.has(location.hash.slice(1))) {
+      history.replaceState(history.state, '', '#' + slides[current].id);
+    }
+  }
+
+  let saved = '';
+  try { saved = localStorage.getItem(storageKey) || ''; } catch {}
+  if (/^\d+$/.test(saved)) saved = `week1-slide-${Number(saved) + 1}`;
+  if (showFragment()) slides[current].scrollIntoView({block: 'start'});
+  else show(slideIndex.get(saved) ?? 0);
   controls.hidden = false;
   player.classList.add('is-playing');
   previous.addEventListener('click', () => {
-    show(current - 1);
+    turnTo(current - 1);
     if (previous.disabled) next.focus({preventScroll:true});
   });
   next.addEventListener('click', () => {
-    show(current + 1);
+    turnTo(current + 1);
     if (next.disabled) previous.focus({preventScroll:true});
   });
-  chooser.addEventListener('change', () => show(Number(chooser.value) - 1));
-  window.addEventListener('hashchange', showFragment);
-  window.addEventListener('popstate', showFragment);
+  chooser.addEventListener('change', () => turnTo(slideIndex.get(chooser.value)));
+  outline.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    show(slideIndex.get(link.hash.slice(1)));
+  }, {capture: true});
+  window.addEventListener('hashchange', showFragment, {capture: true});
+  window.addEventListener('popstate', showFragment, {capture: true});
 
   player.addEventListener('keydown', event => {
     if (event.target.closest('select, a, input, textarea, [contenteditable]') ||
@@ -54,7 +76,7 @@
     const positions = {ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: slides.length - 1};
     if (!Object.hasOwn(positions, event.key)) return;
     event.preventDefault();
-    show(positions[event.key]);
+    turnTo(positions[event.key]);
     if (event.target.disabled) player.focus({preventScroll:true});
   });
 
