@@ -28298,10 +28298,18 @@
   {
     "source": "c-training-advanced-week-4",
     "target": "k-narrator",
-    "anchor": "c-216",
+    "anchor": "c-177",
     "fragment": "",
-    "section": "W4D3 · 文学类文本精读 · 《贝维拉河谷的粮荒》",
-    "context": "（2）“修正”来自行动展开，而非叙述者一开始宣布伟大。后文成功归来进一步改变村民认识，但本题取证重点仍在第7—15段。"
+    "section": "第3日 · 文学类文本精读 · 《贝维拉河谷的粮荒》",
+    "context": "叙述与视角 叙述者以第三人称讲述故事。第16段多从骡子的身体感受与受限视野写，第17段逐渐转入老人的感觉和经历。"
+  },
+  {
+    "source": "c-training-advanced-week-4",
+    "target": "c-training-advanced-week-1",
+    "anchor": "c-309",
+    "fragment": "w1d1-m1-p33",
+    "section": "第5日 · 综合练习 · 《区域变迁与战争书写》",
+    "context": "选择对应的证据 《人应当坚持正义》将处境落实到越狱是否正当的问题。《贝维拉河谷的粮荒》第17、19、20段写为全村找面包、分粮和每日往返，足以说明行动超出个人需要。"
   },
   {
     "source": "c-training-intermediate",
@@ -28529,11 +28537,27 @@
   },
   {
     "source": "c-training-intermediate-week-4",
-    "target": "k-analytical-reading",
-    "anchor": "c-023",
+    "target": "t-q7-qiutian",
+    "anchor": "w4d2-q3",
     "fragment": "",
-    "section": "W4D1 · 信息类文本精读 · 《写作的独创与真实体验》",
-    "context": "分析性阅读第1段回答为什么能写自己的话，第2段进一步说明独特情思如何形成独创。"
+    "section": "第2日 · 信息类文本题组 · 《写作的独创与真实体验》",
+    "context": "3．跨文解释 《秋天的怀念》反复写“看花”，还写到母亲的去世，表达了史铁生对母亲的深深怀念及悔恨、愧疚之情，极富感染力。请用文本一和文本二的观点分析原因。"
+  },
+  {
+    "source": "c-training-intermediate-week-4",
+    "target": "t-q9-yule",
+    "anchor": "c-243",
+    "fragment": "",
+    "section": "第4日 · 文学类文本题组 · 《一枕书香》",
+    "context": "（节选自九年级语文上册《我的叔叔于勒》） 研读课文"
+  },
+  {
+    "source": "c-training-intermediate-week-4",
+    "target": "c-training-intermediate-week-2",
+    "anchor": "c-277",
+    "fragment": "w2d3-m1-p1",
+    "section": "第5日 · 综合练习 · 阅读解释的证据与边界",
+    "context": "在《如鲸向海，似鸟投林》中，由杨采采觉得自己无足轻重，容易推想“她的父母不爱她”。第1段的“在她看来”表明“无足轻重”是杨采采的自我感受。父母忙碌交代了这种感受的背景，父母对她的实际情感仍须结合他们对待女儿的言行判断。"
   },
   {
     "source": "e-2009-sichuan-antibiotic-dna",
