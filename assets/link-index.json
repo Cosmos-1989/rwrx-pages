@@ -28194,17 +28194,17 @@
   {
     "source": "c-training-advanced-week-2",
     "target": "k-narrator",
-    "anchor": "c-129",
+    "anchor": "c-136",
     "fragment": "",
-    "section": "W2D3 · 文学类文本精读 · 《老张的哲学（节选）》",
-    "context": "从叙述者评价、人物盘算与对话分歧中辨认讽刺的结构。"
+    "section": "第3日 · 文学类文本精读 · 《老张的哲学（节选）》",
+    "context": "对照叙述者的评价与人物行为，分析小说怎样通过饭桌对话讽刺借自治谋私。"
   },
   {
     "source": "c-training-advanced-week-2",
     "target": "k-irony",
     "anchor": "w2d3-q1",
     "fragment": "s-principle",
-    "section": "W2D3 · 文学类文本精读 · 《老张的哲学（节选）》",
+    "section": "第3日 · 文学类文本精读 · 《老张的哲学（节选）》",
     "context": "1．拆解反语 第1段称老张享受的是“精神”，怎样与“洋钱式的明月”“铜窟银山”构成反讽？70—100字。"
   },
   {
@@ -28401,19 +28401,35 @@
   },
   {
     "source": "c-training-intermediate-week-2",
-    "target": "k-analytical-reading",
-    "anchor": "c-024",
-    "fragment": "",
-    "section": "W2D1 · 信息类文本精读 · 《科技与艺术》",
-    "context": "分析性阅读分清技术属性、呈现方式和观众感受；“白天”“夜晚”划分两个情境。"
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-223",
+    "fragment": "w1d3",
+    "section": "第4日 · 文学类文本题组 · 《如鲸向海，似鸟投林》",
+    "context": "比较题同时回看《孤独之旅》。"
   },
   {
     "source": "c-training-intermediate-week-2",
-    "target": "k-narrator",
-    "anchor": "c-139",
-    "fragment": "",
-    "section": "W2D3 · 文学类文本精读 · 《如鲸向海，似鸟投林》",
-    "context": "阅读评点“在她看来”提示这是人物的感受，不等于叙述者对父母的客观判定。"
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-262",
+    "fragment": "w1d3-m1-p1",
+    "section": "第4日 · 文学类文本题组 · 《如鲸向海，似鸟投林》",
+    "context": "（1）从第15段至第19段和《孤独之旅》第1段、《孤独之旅》第4段、《孤独之旅》第7段分别概括家庭变故与所做的事，再写共同经历。"
+  },
+  {
+    "source": "c-training-intermediate-week-2",
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-262",
+    "fragment": "w1d3-m1-p4",
+    "section": "第4日 · 文学类文本题组 · 《如鲸向海，似鸟投林》",
+    "context": "（1）从第15段至第19段和《孤独之旅》第1段、《孤独之旅》第4段、《孤独之旅》第7段分别概括家庭变故与所做的事，再写共同经历。"
+  },
+  {
+    "source": "c-training-intermediate-week-2",
+    "target": "c-training-intermediate-week-1",
+    "anchor": "c-262",
+    "fragment": "w1d3-m1-p7",
+    "section": "第4日 · 文学类文本题组 · 《如鲸向海，似鸟投林》",
+    "context": "（1）从第15段至第19段和《孤独之旅》第1段、《孤独之旅》第4段、《孤独之旅》第7段分别概括家庭变故与所做的事，再写共同经历。"
   },
   {
     "source": "c-training-intermediate-week-3",

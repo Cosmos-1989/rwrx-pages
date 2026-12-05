@@ -8,7 +8,7 @@
   const previous = player.querySelector('[data-slide-prev]');
   const next = player.querySelector('[data-slide-next]');
   const counter = player.querySelector('.training-slides-count');
-  const chooser = player.querySelector('#week1-slide-chooser');
+  const chooser = controls.querySelector('select');
   const fullscreen = player.querySelector('[data-slide-fullscreen]');
   const outline = player.parentElement.querySelector('.training-slides-outline');
   const stageLinks = [...outline.querySelectorAll('a')];
