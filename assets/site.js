@@ -5,13 +5,100 @@ const root=document.body.dataset.root||'./';
 async function loadSearch(){if(searchIndex)return searchIndex;if(!searchLoad)searchLoad=fetch(root+'assets/search-index.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(x=>searchIndex=x).catch(e=>{searchLoad=null;throw e});return searchLoad;}
 async function openSearch(){opener=document.activeElement;dialog.showModal();input.focus();await doSearch();}
 function closeSearch(){dialog.close();opener?.focus();}
-async function doSearch(){const q=input.value.trim().toLocaleLowerCase();results.replaceChildren();if(!q){status.textContent='输入关键词，查找知识点、题组与课文。';return;}status.textContent='正在检索…';try{const data=await loadSearch();if(input.value.trim().toLocaleLowerCase()!==q)return;const terms=q.split(/\s+/);const found=data.filter(p=>terms.every(t=>(p.title+' '+(p.aliases||'')+' '+p.topic+' '+p.text).toLocaleLowerCase().includes(t))).sort((a,b)=>Number(b.title.includes(q))-Number(a.title.includes(q)));status.textContent=`找到 ${found.length} 篇条目`;if(!found.length){results.textContent='没有找到相关内容。试试更短的关键词，如「环境」或「语境」。';return;}for(const p of found.slice(0,30)){const a=document.createElement('a');a.href=root+p.id+'/';const meta=document.createElement('small');meta.textContent=p.category+' / '+p.topic;const title=document.createElement('strong');title.textContent=p.title;const summary=document.createElement('p');summary.textContent=p.summary;a.append(meta,title,summary);results.append(a);}}catch{status.textContent='搜索索引加载失败，请检查连接后重新输入。';}}
+let searchRequest=0;
+async function doSearch(){
+  const request=++searchRequest,q=input.value.trim().toLocaleLowerCase();
+  results.replaceChildren();
+  if(!q){status.textContent='输入关键词，查找知识点、题组与课文。';return;}
+  status.textContent='正在检索…';
+  try{
+    const data=await loadSearch();
+    if(request!==searchRequest)return;
+    const terms=q.split(/\s+/);
+    const found=[];
+    for(const p of data){
+      const title=p.title.toLocaleLowerCase();
+      const heading=[title,p.aliases,p.detail,p.topic].join(' ').toLocaleLowerCase();
+      const matches=terms.every(t=>heading.includes(t));
+      if(!matches){
+        const body=[heading,p.summary,p.text].join(' ').toLocaleLowerCase();
+        if(!terms.every(t=>body.includes(t)))continue;
+      }
+      const rank=title===q?3:title.includes(q)?2:matches?1:0;
+      found.push({p,rank});
+    }
+    found.sort((a,b)=>b.rank-a.rank);
+    if(!found.length){
+      status.textContent='没有找到相关内容。试试更短的关键词，如「环境」或「语境」。';return;
+    }
+    let shown=0;
+    const more=document.createElement('button');
+    more.className='more-results';more.type='button';
+    function appendPage(){
+      more.remove();
+      const begin=shown;
+      for(const {p} of found.slice(begin,begin+30)){
+        const a=document.createElement('a');a.href=root+p.id+'/';
+        const meta=document.createElement('small');
+        meta.textContent=[p.category,p.topic,p.detail].filter(Boolean).join(' / ');
+        const title=document.createElement('strong');title.textContent=p.title;
+        const summary=document.createElement('p');summary.textContent=p.summary;
+        a.append(meta,title,summary);results.append(a);shown++;
+      }
+      status.textContent='找到 '+found.length+' 篇条目，已显示 '+shown+' 篇';
+      if(shown<found.length){
+        more.textContent='再显示 '+Math.min(30,found.length-shown)+' 篇 ↓';
+        results.append(more);
+      }
+      if(begin)results.children[begin].focus();
+    }
+    more.addEventListener('click',appendPage);appendPage();
+  }catch{
+    if(request===searchRequest)status.textContent='搜索索引加载失败，请检查连接后重新输入。';
+  }
+}
 document.querySelector('.search-trigger').addEventListener('click',openSearch);document.querySelector('.search-close').addEventListener('click',closeSearch);input.addEventListener('input',doSearch);dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeSearch();}});document.addEventListener('keydown',e=>{if(e.key==='/'&&!dialog.open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();openSearch();}});
 let selected='all';const listInput=document.querySelector('#list-search');
-function filter(){const q=(listInput?.value||'').trim().toLowerCase();let count=0;document.querySelectorAll('.filter-item').forEach(el=>{const show=(selected==='all'||el.dataset.topic===selected||el.dataset.parent===selected||el.dataset.origin===selected)&&el.dataset.search.toLowerCase().includes(q);el.hidden=!show;if(show)count++;});document.querySelector('#list-count').textContent=count+' 篇条目';const empty=document.querySelector('#list-empty');empty.hidden=count!==0;if(count===0&&document.querySelector('.exam-origin-index'))empty.textContent=q?'没有找到匹配条目。请更换关键词。':'该类别暂无收录题目。';}
-function selectCatalogFilter(button){selected=button.dataset.filter;document.querySelectorAll('.filter').forEach(x=>{x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',String(x===button));});document.querySelectorAll('[data-exam-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.examFilter===selected)));filter();}
+const topics=document.querySelector('.filters details'),intro=document.querySelector('.catalog-intro');
+if(topics){
+  const narrow=matchMedia('(max-width:760px)');
+  const adapt=()=>{topics.open=!narrow.matches;};
+  narrow.addEventListener('change',adapt);adapt();
+}
+function filter(){
+  const q=(listInput?.value||'').trim().toLowerCase(), terms=q.split(/\s+/);
+  let count=0;
+  if(intro)intro.hidden=!!q||selected!=='all';
+  document.querySelectorAll('.filter-item').forEach(el=>{
+    const data=el.dataset;
+    const ok=selected==='all'||[data.topic,data.parent,data.origin].includes(selected);
+    const show=ok&&terms.every(t=>data.search.toLowerCase().includes(t));
+    el.hidden=!show;if(show)count++;
+  });
+  document.querySelector('#list-count').textContent=count+' 篇条目';
+  const empty=document.querySelector('#list-empty');empty.hidden=count!==0;
+  if(!count)empty.textContent=q?'没有找到匹配条目。请更换关键词或主题。':'该类别暂无收录题目。';
+}
+function selectCatalogFilter(button){
+  selected=button.dataset.filter;
+  document.querySelectorAll('.filter').forEach(x=>{
+    x.classList.toggle('active',x===button);x.setAttribute('aria-pressed',String(x===button));
+  });
+  document.querySelectorAll('[data-exam-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.examFilter===selected)));
+  filter();
+  if(topics){
+    const summary=topics.querySelector('summary');
+    summary.textContent=selected==='all'?'按主题浏览':'主题 · '+selected+'（更换）';
+    if(matchMedia('(max-width:760px)').matches){topics.open=false;summary.focus({preventScroll:true});}
+  }
+  document.querySelector('.catalog-bar')?.scrollIntoView({block:'start'});
+}
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>selectCatalogFilter(b)));
-document.querySelectorAll('[data-exam-filter]').forEach(b=>b.addEventListener('click',()=>{const filterButton=[...document.querySelectorAll('.filter')].find(x=>x.dataset.filter===b.dataset.examFilter);if(!filterButton)return;selectCatalogFilter(filterButton);document.querySelector('.catalog-results')?.scrollIntoView({block:'start',behavior:'smooth'});}));listInput?.addEventListener('input',filter);
+document.querySelectorAll('[data-exam-filter]').forEach(b=>b.addEventListener('click',()=>{
+  const button=[...document.querySelectorAll('.filter')].find(x=>x.dataset.filter===b.dataset.examFilter);
+  if(button){selectCatalogFilter(button);listInput.focus({preventScroll:true});}
+}));
+listInput?.addEventListener('input',filter);
 document.querySelector('.print-button')?.addEventListener('click',()=>window.print());
 const marginButtons=[...document.querySelectorAll('[data-margin-filter]')];let marginKind='全部';
 function filterMargins(kind){marginKind=kind;marginButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.marginFilter===kind)));document.querySelectorAll('.margin-note').forEach(n=>n.hidden=kind!=='全部'&&n.dataset.noteKind!==kind);document.querySelectorAll('.margin-notes').forEach(d=>{const visible=d.querySelectorAll('.margin-note:not([hidden])').length;d.hidden=visible===0;d.querySelector('summary span').textContent=visible;});document.querySelectorAll('[data-annotation-ref]').forEach(a=>a.hidden=document.getElementById(a.dataset.annotationRef).hidden);}
@@ -122,7 +209,13 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 }));
 window.addEventListener('hashchange',()=>revealAnchor(true));window.addEventListener('popstate',()=>revealAnchor(true));revealAnchor(Boolean(location.hash));
 const tocLinks=[...document.querySelectorAll('.toc nav a')];let tocPending=false;
-function updateToc(){if(!tocLinks.length)return;const threshold=(document.querySelector('.site-header')?.getBoundingClientRect().height||98)+55;let current=tocLinks[0];for(const a of tocLinks){const el=document.getElementById(fragmentId(a.hash));if(el&&el.getBoundingClientRect().top<=threshold)current=a;}tocLinks.forEach(a=>{a.classList.toggle('current',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function updateToc(){if(!tocLinks.length)return;const threshold=(document.querySelector('.site-header')?.getBoundingClientRect().height||98)+55;let current=tocLinks[0];for(const a of tocLinks){const el=document.getElementById(fragmentId(a.hash));if(el&&el.getBoundingClientRect().top<=threshold)current=a;}if(current.classList.contains('current'))return;
+const nav=current.parentElement, link=current.getBoundingClientRect(), frame=nav.getBoundingClientRect();
+if(nav.scrollWidth>nav.clientWidth&&(link.left<frame.left||link.right>frame.right))
+  nav.scrollLeft+=link.left-frame.left-12;
+if(nav.scrollHeight>nav.clientHeight&&(link.top<frame.top||link.bottom>frame.bottom))
+  nav.scrollTop+=link.top-frame.top-frame.height/3;
+tocLinks.forEach(a=>{a.classList.toggle('current',a===current);if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 window.addEventListener('scroll',()=>{if(tocPending)return;tocPending=true;requestAnimationFrame(()=>{updateToc();tocPending=false;});},{passive:true});window.addEventListener('resize',updateToc);updateToc();
 // Hover explanations are also available by keyboard and touch. Ordinary links
 // remain usable without JavaScript and retain modified-click browser behavior.

@@ -395,7 +395,8 @@
 
 .reading-module img[src$="junior-information-carbon-flow.png"]{display:block;max-width:100%;height:auto;margin:1em auto}
 
-.reading-module img[src*="junior-info-pdf-"],.reading-module img[src*="junior-pdf-new-chinese-"]{display:block;max-width:100%;height:auto;margin:1em auto}
+/* A diagram may be part of a question as well as a reading module. */
+.prose img[src*="junior-info-pdf-"],.prose img[src*="junior-pdf-new-chinese-"]{display:block;max-width:100%;height:auto;margin:1em auto}
 
 /* Modern reading training camps */
 .training-objective{font-weight:600}
@@ -446,3 +447,92 @@
 .home-feature > a > span {
   font-size: 23px;
 }
+
+/* Catalogue, article and reading aids */
+@media screen {
+  :root{--muted:#586657}
+  .hero,.hero-copy,.book-scene,.catalog-results,.filters,.article{min-width:0}
+  .catalog-bar,.catalog-layout,.catalog-results{scroll-margin-top:115px}
+  .catalog-bar{border-block:1px solid #b9c4b5;padding:16px 0;margin:12px 0 20px;font:14px/1.65 var(--sans);gap:14px}
+  .catalog-bar a,.compare-link a,.catalog-note a{color:var(--green);text-decoration:underline;text-decoration-color:#93a78d;text-underline-offset:.28em}
+  .catalog-bar label{display:flex;align-items:center;gap:10px;color:var(--ink)}
+  .catalog .list-tools input{font-size:15px;width:clamp(190px,26vw,315px);padding:10px 12px}
+  .catalog-note{font-size:14px;line-height:1.85;padding:0;border:0;margin:12px 0 24px}
+  .catalog-note a{display:inline-block;margin:5px 12px 0 0}
+  .catalog-heading>div:first-child{min-width:0}
+  .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .catalog-grid .entry-card{min-height:0;padding:20px}
+  .catalog-grid .card-bottom,.entry-card .card-top,.card-bottom,.article-meta,.toc nav a,.filters .filter,.breadcrumb{color:var(--muted);font-size:13px}
+  .entry-card .card-top .eyebrow,.catalog-grid .card-source{color:var(--muted);font-size:12px}
+  .catalog-grid .entry-card h3{font-size:20px;margin:12px 0 8px}
+  .catalog-grid .entry-card p{margin-bottom:14px;line-height:1.75}
+  .catalog-grid .filter-item[hidden],.catalog-intro[hidden]{display:none}
+  .catalog-layout{grid-template-columns:minmax(176px,20%) minmax(0,1fr);gap:24px}
+  .catalog .filters{align-self:start;position:sticky;top:116px;max-height:calc(100vh - 132px);overflow-y:auto;scrollbar-width:thin}
+  .filters details{width:100%}
+  .filters summary{color:var(--green);cursor:pointer;padding:10px 4px;font:600 14px/1.6 var(--sans);border-block:1px solid #bac4b7}
+  .filters .filter{width:100%;min-height:36px}
+  .filters .filter.active{background:var(--green);color:#fff}
+  .filters .filter.active span{color:inherit}
+  .outline-index>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-bottom:1px solid #afbdac}
+  .outline-index .entry-card{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:14px 22px 13px 0;position:relative}
+  .outline-index .entry-card .card-top,.outline-index .entry-card .card-bottom{display:none}
+  .outline-index .entry-card h3{font-size:18px;margin:0 0 4px}
+  .outline-index .entry-card p{font-size:14px;margin:0;line-height:1.6}
+  .outline-index .entry-card:after{content:"↗";position:absolute;right:2px;top:15px;color:var(--green)}
+  .outline-index .entry-card:hover{background:#ebeede;transform:none}
+  .toc nav a.current{color:var(--ink);font-weight:600;background:#e6eada;border-color:#8a9d80}
+  .toc nav a:focus-visible,.toc nav a:hover{color:var(--green);text-decoration:underline}
+  .course-card h2 a:after{content:" ↗";font:16px var(--sans);color:var(--green)}
+  .course-card li a{line-height:1.65}
+  .more-results{display:block;margin:14px auto;padding:11px 28px;border:1px solid var(--green);color:var(--green);background:var(--surface)}
+  #search-results small{overflow-wrap:anywhere;line-height:1.65;color:var(--muted)}
+  #search-results a:focus-visible,.more-results:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+}
+@media screen and (max-width:760px) {
+  .site-header .nav-wrap{gap:9px;padding:10px 20px}
+  .site-header nav{padding-bottom:0}
+  .home .hero{grid-template-columns:minmax(0,1fr)}
+  .home .books{padding-inline:clamp(8px,5vw,26px);gap:clamp(8px,3vw,14px)}
+  .catalog-heading{gap:12px;padding:8px 0}
+  .catalog .catalog-heading h1{margin:8px 0;font-size:clamp(26px,7vw,34px)}
+  .catalog-heading p{font-size:14px}
+  .catalog .catalog-count{font-size:26px;flex:none}
+  .catalog .list-tools input{font-size:16px;min-width:0;flex:1;width:100px}
+  .catalog .list-tools label{width:100%;display:flex;gap:10px;align-items:center;font-size:14px}
+  .catalog-bar{padding:12px 0;gap:9px;font-size:13px;align-items:baseline}
+  .catalog-bar a{padding:3px 0}
+  .catalog-layout,.catalog-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+  .catalog .filters{position:static;max-height:none;display:block;overflow:visible}
+  .catalog .filters details[open]{max-height:56vh;overflow-y:auto}
+  .filters summary{position:sticky;top:0;z-index:1;background:var(--paper)}
+  .filters details>.filter,.filters .filter-children .filter{width:auto;display:inline-flex;gap:5px;margin:3px 1px}
+  .filters .filter-group{margin:3px 0 12px}
+  .outline-index>div,.exam-origin-index>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+  .outline-index .entry-card{padding:13px 0;justify-content:center}
+  .outline-index .entry-card h3{font-size:16px;margin:0;line-height:1.5}
+  .outline-index .entry-card p,.outline-index .entry-card:after{display:none}
+  .exam-origin-index>div{gap:10px}
+  .exam-origin-index .exam-origin-card{padding:13px;min-height:0}
+  .exam-origin-card .exam-origin-description{font-size:13px}
+  .exam-origin-index .exam-origin-card strong{font-size:16px}
+  .exam-origin-card .exam-origin-meta,.exam-origin-card small{font-size:12px;color:var(--muted)}
+  .detail .toc nav a{font-size:14px;padding:8px 10px}
+  .detail .breadcrumb{font-size:13px;padding-block:16px}
+  .detail .article-meta{font-size:13px;line-height:1.7}
+}
+@media screen and (max-width:600px) {
+  .course-page .prose .course-syllabus{display:block;min-width:0;width:100%;border-bottom:1px solid #8e9c8a}
+  .course-syllabus thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .course-syllabus tbody{display:block}
+  .course-syllabus tbody tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:baseline;gap:5px;border-top:1px solid #bdc8b7;padding:12px 2px}
+  .course-page .prose .course-syllabus td{padding:0;border:0;background:transparent;width:auto}
+  .course-page .prose .course-syllabus td:last-child{grid-column:2/-1}
+  .course-page .prose .course-syllabus td:nth-child(2) p{font-size:16px;font-weight:600}
+  .course-page .course-syllabus td p{font-size:15px;line-height:2}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+.prose .question-figure{display:block;max-width:100%;margin:1em auto;text-align:center;text-decoration:none;cursor:zoom-in}
+.prose .question-figure img{max-width:100%;height:auto}
+.prose .question-figure:after{content:"查看原图 ↗";font:14px var(--sans);color:var(--green);text-decoration:underline;text-underline-offset:.2em}
+@media print{.prose .question-figure:after{display:none}}
