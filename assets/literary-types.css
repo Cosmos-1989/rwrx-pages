@@ -235,3 +235,45 @@
 }
 
 :is(#language-types-map, #information-types-map, #classical-types-map, #poetry-types-map, #writing-types-map) .type-example-source { color: var(--muted); font-size: .9em; }
+
+/* Character reading notes share the map's simple print and no-script layout. */
+.literary-types-page .character-study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.15em;
+  border-block: 1px solid var(--line);
+  padding-block: 4px;
+}
+.literary-types-page .character-study-links a {
+  padding-block: 8px;
+  min-height: 44px;
+}
+.literary-types-page #s-personality table { min-width: 0; }
+.literary-types-page #s-personality th:first-child { width: 6.8em; white-space: normal; }
+.literary-types-page #s-personality :is(th, td) { vertical-align: top; }
+.literary-types-page #s-word-practice details {
+  border-top: 1px solid var(--line);
+  padding: 0;
+  margin: 0;
+}
+.literary-types-page #s-word-practice summary {
+  padding: .85em 0;
+  cursor: pointer;
+  color: var(--green);
+  font-weight: 600;
+  line-height: 1.75;
+}
+.literary-types-page #s-word-practice summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.literary-types-page #s-word-practice details[open] p { margin: .4em 0 1em; }
+@media (max-width: 540px) {
+  .literary-types-page #s-personality th:first-child { width: 4.6em; }
+  .literary-types-page #s-personality :is(th, td) { padding: .7em .45em; }
+}
+@media print {
+  .literary-types-page .character-study-links { display: none; }
+  .literary-types-page #s-word-practice details { break-inside: avoid; }
+  .literary-types-page #s-personality tr { break-inside: avoid; }
+}

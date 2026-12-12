@@ -178,6 +178,14 @@
       };
       heading(component === 'writing' ? '审题与立意' : '解题方法');
       container.append(element('p', 'type-method-focus', method.focus));
+      if (method.study?.length && data.studyLabels) {
+        const links = element('p', 'character-study-links');
+        for (const id of method.study) {
+          const label = data.studyLabels[id];
+          if (label && idPattern.test(id)) links.append(safeLink('#' + id, label));
+        }
+        container.append(links);
+      }
       const steps = element('ol', 'type-method-steps');
       method.steps.forEach(step => {
         const item = element('li');
