@@ -1,0 +1,12 @@
+.glossary-tools:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1rem; margin:1.3rem 0; padding:1rem; background:#eeefe6; color:#294436 }
+.glossary-tools input { width:100%; min-width:0; flex:1 1 16rem; border:1px solid #98aa91; border-radius:.25rem; padding:.5rem; color:inherit; background:#fffefa; font:inherit }
+.glossary summary { padding:.5rem .3rem; border-bottom:1px solid #d9ddcf; color:#315c44; cursor:pointer }
+.glossary-entry { padding:1rem; border-bottom:1px solid #d9ddcf; overflow-wrap:anywhere }
+.glossary-entry:target { background:#f0f2e7; box-shadow:inset 3px 0 #42604b }
+.glossary .glossary-entry h3 { margin:0 0 .5rem }
+.glossary-entry > div + div { margin-top:1.2rem }
+.glossary .glossary-entry p { margin:.3rem 0; text-indent:0; line-height:1.8 }
+.glossary-entry strong { background:#f6d7cf; color:#842e26 }
+#s-culture .glossary-entry strong { background:#f4e5ac; color:#65511a }
+.glossary-entry[hidden], .glossary details[hidden] { display:none }
+@media print { .glossary-tools { display:none!important } }
